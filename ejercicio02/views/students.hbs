@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+</head>
+<body>
+    <div class="container">
+        <h1>{{title}}</h1>
+        <p class="subtitle">Lista de estudiantes del curso</p>
+
+        {{#if students}}
+            <p class="student-count">Total de estudiantes: <strong>{{students.length}}</strong></p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Nota</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each students}}
+                        {{#if (gt grade 15)}}
+                            <tr class="high-grade">
+                                <td>{{@index}}</td>
+                                <td>
+                                    <strong>{{name}}</strong>
+                                    <span>Destacado</span>
+                                </td>
+                                <td>
+                                    <span class="grade-badge grade-high">{{grade}}</span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-approved">Aprobado</span>
+                                </td>
+                            </tr>
+                        {{else}}
+                            <tr>
+                                <td>{{@index}}</td>
+                                <td>{{name}}</td>
+                                <td>
+                                    {{#if (gte grade 11)}}
+                                        <span class="grade-badge grade-medium">{{grade}}</span>
+                                    {{else}}
+                                        <span class="grade-badge grade-low">{{grade}}</span>
+                                    {{/if}}
+                                </td>
+                                <td>
+                                    {{#if (gte grade 11)}}
+                                        <span class="status-badge status-approved">Aprobado</span>
+                                    {{else}}
+                                        <span class="status-badge status-failed">Desaprobado</span>
+                                    {{/if}}
+                                </td>
+                            </tr>
+                        {{/if}}
+                    {{/each}}
+                </tbody>
+            </table>
+
+            {{!-- Leyenda --}}
+            <div class="legend">
+                <span class="legend-item">
+                    <span class="legend-color green"></span>
+                    <strong>Fila resaltada</strong> = Nota mayor a 15
+                </span>
+                <span class="legend-item">
+                    Nota ≥ 11 = Aprobado
+                </span>
+                <span class="legend-item">
+                    Nota &lt; 11 = Desaprobado
+                </span>
+            </div>
+
+        {{else}}
+            <p>No hay estudiantes registrados</p>
+        {{/if}}
+
+        <div class="nav">
+            <a href="/">Inicio</a>
+            <a href="/about">Acerca de</a>
+            <a href="/students">Estudiantes</a>
+        </div>
+
+        <div class="footer">
+            <p>Desarrollo de Aplicaciones Web Avanzado - 2026</p>
+        </div>
+    </div>
+</body>
+</html>
